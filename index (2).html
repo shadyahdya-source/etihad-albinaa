@@ -1,0 +1,94 @@
+import { Truck, Users, Package, Headphones, Lightbulb, Percent } from 'lucide-react';
+
+const services = [
+  {
+    icon: Package,
+    title: 'توريد مواد البناء',
+    description: 'نوفر جميع أنواع مواد البناء والتشطيب من أفضل الموردين والشركات المصنعة',
+    color: 'bg-blue-500',
+  },
+  {
+    icon: Truck,
+    title: 'توصيل سريع للمواقع',
+    description: 'خدمة توصيل سريعة وموثوقة لجميع المواقع والمناطق بأحدث سيارات النقل',
+    color: 'bg-orange-500',
+  },
+  {
+    icon: Percent,
+    title: 'خصومات خاصة للتجار',
+    description: 'عروض وخصومات حصرية للمقاولين والتجار على الكميات الكبيرة',
+    color: 'bg-green-500',
+  },
+  {
+    icon: Users,
+    title: 'توفير كميات للمشروعات الكبيرة',
+    description: 'قدرات توريدية عالية لتلبية احتياجات المشاريع الكبرى والمجمعات السكنية',
+    color: 'bg-purple-500',
+  },
+  {
+    icon: Lightbulb,
+    title: 'استشارات في اختيار المواد',
+    description: 'فريق متخصص لاستشارات تقنية تساعدك في اختيار أفضل الخامات',
+    color: 'bg-teal-500',
+  },
+  {
+    icon: Headphones,
+    title: 'متابعة الطلبات وخدمة العملاء',
+    description: 'فريق دعم متواصل على مدار الساعة لمتابعة طلباتك والإجابة على استفساراتك',
+    color: 'bg-pink-500',
+  },
+];
+
+export default function Services() {
+  return (
+    <section id="services" className="py-20 lg:py-32 bg-primary-800 relative overflow-hidden">
+      {/* Background Decorations */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-white rounded-full translate-y-1/2 -translate-x-1/2" />
+      </div>
+
+      <div className="container-custom relative">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-2 bg-white/10 text-white rounded-full text-sm font-medium mb-4">
+            خدماتنا
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            خدمات متكاملة لتلبية احتياجاتك
+          </h2>
+          <p className="text-lg text-white/70 max-w-3xl mx-auto">
+            نقدم مجموعة شاملة من الخدمات المتخصصة في مجال البناء والتشييد
+          </p>
+        </div>
+
+        {/* Services Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {services.map((service, index) => (
+            <div
+              key={index}
+              className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 group"
+            >
+              <div className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <service.icon className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">
+                {service.title}
+              </h3>
+              <p className="text-white/70 leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="mt-16 text-center">
+          <a href="#contact" className="btn-primary inline-flex bg-secondary-500 hover:bg-secondary-600">
+            اطلب استشارة مجانية
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
